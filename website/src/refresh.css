@@ -1,0 +1,10 @@
+
+:root{--brand-sans:Inter,"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+h1,h2,h3,.entrance-title h1,.hero-copy h1,.community-hero h1,.lobby-community h2,.context-hero h1,.library-hero h1,.reader h1,.cover-quiet span,.return-story blockquote,.context-sign{font-family:var(--brand-sans);font-style:normal;font-weight:760;letter-spacing:-.045em}
+h2,h3{font-weight:690}.lobby-community h2 em,.hero-copy h1 em{font-style:normal}
+.brand img,.entrance-rail img{object-fit:contain}.station .device-bar{row-gap:8px}.reader-meta{line-height:1.65}
+.reader-body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+@media(max-width:600px){.reader h1,.library-hero h1{letter-spacing:-.025em;font-size:clamp(2rem,8.2vw,3.2rem)}}
+
+.detail-hero h1,.section-row h2,.stage-heading h2,.object-detail h1,.reader-title h1{font-family:var(--brand-sans);font-weight:760;font-style:normal}
+.section-row h2 em,.entrance-title h1 em,.detail-hero h1 em{font-style:normal}

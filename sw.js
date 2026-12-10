@@ -81,8 +81,9 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== self.location.origin) return;
   // Keep the legacy landing page and mobile PWA in separate caches.
   var scopePath = new URL(self.registration.scope).pathname;
-  var mobilePath = new URL('mobile/', self.registration.scope).pathname;
-  if (!url.pathname.startsWith(scopePath) || url.pathname === mobilePath.slice(0, -1) || url.pathname.startsWith(mobilePath)) return;
+  if (!url.pathname.startsWith(scopePath)) return;
+  var subpath = url.pathname.slice(scopePath.length).split('/')[0];
+  if (subpath === 'mobile' || subpath === 'website') return;
 
   /* 导航请求（打开应用本身）：网络优先，失败回退缓存 */
   if (req.mode === 'navigate') {

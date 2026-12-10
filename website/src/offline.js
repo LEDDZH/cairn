@@ -1,0 +1,1 @@
+if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(error=>console.warn('网站离线缓存未启用', error));
