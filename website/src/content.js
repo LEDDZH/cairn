@@ -5,16 +5,16 @@ Cairn.nav = [
  ['library','Stories','生活故事'],['circle','Circle','同路人'],['objects','Objects','品牌周边'],['story','Our story','品牌故事']
 ];
 Cairn.chapters = [
- {id:'understand',no:'01',en:'UNDERSTAND',title:'认识 ADHD',desc:'有些困难，藏在看似平常的一天里。',tag:'生活情境 · 研究'},
- {id:'experience',no:'02',en:'EXPERIENCE',title:'体验 Cairn',desc:'从眼前的一小步重新开始。',tag:'软件 · 石头精灵'},
- {id:'circle',no:'03',en:'CIRCLE',title:'同路人',desc:'分享难以解释的时刻，也给别人一点支持。',tag:'分享 · 本地演示'},
- {id:'objects',no:'04',en:'OBJECTS',title:'品牌周边',desc:'把下一步，放在伸手可及的地方。',tag:'概念设计 · 日常'}
+ {id:'understand',no:'01',en:'UNDERSTAND',title:'认识 ADHD',desc:'从日常生活与研究中认识 ADHD。'},
+ {id:'experience',no:'02',en:'EXPERIENCE',title:'体验 Cairn',desc:'拆解一项任务，试着完成第一步。'},
+ {id:'circle',no:'03',en:'CIRCLE',title:'同路人',desc:'读读示例留言，或在本机试着分享。'},
+ {id:'objects',no:'04',en:'OBJECTS',title:'品牌周边',desc:'看看围绕「下一小步」设计的日常小物。'}
 ];
 Cairn.principles = [
- ['START SMALL','只看下一小步','把行动缩到现在做得到的大小。'],
- ['PAUSE FREELY','随时停一停','需要休息时，给自己留出空隙。'],
- ['RETURN ANYTIME','回来就好','接着走即可，前面的进展一直都在。'],
- ['EVERY STEP COUNTS','这一步也算数','让做过的事情留下可见的痕迹。']
+ ['START SMALL','只看下一小步','先做眼前能做的一小步。'],
+ ['PAUSE FREELY','随时停一停','累了就暂停，准备好再继续。'],
+ ['RETURN ANYTIME','回来就好','停下来没关系，想继续时再回来。'],
+ ['EVERY STEP COUNTS','这一步也算数','每一点进展，都值得记下来。']
 ];
 Cairn.scenes = [
  ['明明有时间，却迟迟没开始','打开文档后盯着空白页。知道要交报告，还是说不清现在该先做什么。'],
@@ -41,5 +41,10 @@ Cairn.objects = [
  ['stone','DESK OBJECT','桌面路标','留在手边的一块石头。','天然矿物触感的宽底桌面物件，表面保留没有抛光的颗粒。','用作书镇，或放在桌角作为回到当下的提示。'],
  ['timer','DAILY TOOLS','视觉计时器','看看这段时间还剩多少。','概念转盘用形状和明暗表达剩余时间。','阅读、收拾桌面或短暂休息时使用。'],
  ['collection','CAIRN COLLECTION','小步系列','把几件常用的小物收在一起。','包含概念笔记本、行动卡与桌面物件，统一采用暖纸与石墨色。','在要留出一点空间的日子，把最需要的物件取出来。']
+];
+Cairn.objectConcepts = [
+ {title:'木质造型积木',image:'wood-figures.png',width:800,height:800,alt:'多组棱角木块拼成人物姿态，右上角为 MAO·DUO 水印',description:'用不同形状的木块拼出人物姿态，换个摆法，造型也会跟着变。',type:'外部灵感参考 · MAO·DUO'},
+ {title:'木质平衡摆件',image:'wood-balance.png',width:1200,height:1200,alt:'深浅不同的木块向上叠成一座平衡摆件，右上角为 MAO·DUO 水印',description:'把不同形状的木块一块块叠起来，试着找到能稳住的位置。',type:'外部灵感参考 · MAO·DUO'},
+ {title:'Cairn 随身触感石',image:'pocket-stone.png',width:1312,height:1792,alt:'四枚不同纹理的石头分别放在 Cairn 品牌卡片上',description:'将触感石与 Cairn 卡片搭配，做成可以带在身边的小物概念。'}
 ];
 Cairn.captions = ['慢慢来，不着急。','我在这儿陪你。','这一步也算数。'];

@@ -1,8 +1,8 @@
 'use strict';
 (() => {
- const C=Cairn, identity='原创综合虚构案例，并非真实用户投稿，不对应某一个具体人物。';
+ const C=Cairn, identity='人物与情节均为虚构，并非真实用户投稿。';
  const all=()=>[...C.originals,...C.readings];
- const label=e=>e.url?'公开经历选读':'原创虚构故事';
+ const label=e=>e.url?'公开经历选读':'虚构故事';
  const balancedTitle=text=>{
    const tail=text.match(/[\p{Script=Han}]{2,3}[，。！？：；、）】」』》]*$/u);
    if(!tail)return C.esc(text);
@@ -22,7 +22,7 @@
    return '<div class="library"><header class="library-hero"><div><h1 tabindex="-1">ADHD <span>生活故事</span></h1><div class="control-row"><button type="button" data-public-start class="button primary">看公开经历选读 ↓</button><a class="back" href="#/circle">同路人短分享 ↗</a></div></div><figure><img src="assets/stone.svg" alt="B V2 石头精灵"></figure></header>'+
    '<section class="library-index"><div class="library-index-head"><h2>按生活主题阅读</h2><label>生活主题 <select data-library-topic><option value="">全部</option>'+C.libraryTopics.map((name,i)=>'<option value="'+i+'"'+(String(i)===state.topic?' selected':'')+'>'+name+'</option>').join('')+'</select></label></div><p class="library-count" role="status">'+(read.length+original.length)+' 篇阅读</p>'+
    '<section><h3 class="library-group" data-public-heading tabindex="-1">公开经历选读</h3><div data-reading-rows>'+rows(read)+'</div></section></section>'+
-   '<section class="library-feature"><div class="cover-quiet" aria-hidden="true"><span>Clay<br>after dark.</span></div><div><p class="library-kicker">精选 · 原创虚构故事</p><h2>'+anchor(e,e.title)+'</h2><p>'+balancedTitle(e.deck)+'</p><a class="button primary" href="#/library/read/'+e.id+'">读完整故事 ↗</a></div></section>'+
+   '<section class="library-feature"><div class="cover-quiet" aria-hidden="true"><span>Clay<br>after dark.</span></div><div><p class="library-kicker">精选虚构故事</p><h2>'+anchor(e,e.title)+'</h2><p>'+balancedTitle(e.deck)+'</p><a class="button primary" href="#/library/read/'+e.id+'">读完整故事 ↗</a></div></section>'+
    '<section class="library-index"><section><h3 class="library-group">Cairn 原创故事</h3><div data-original-rows>'+rows(original)+'</div></section>'+
    '<section class="library-invite"><h2>同路人短分享</h2><div class="control-row"><a href="#/circle" class="button">看看留言</a><a href="#/circle/share" class="button primary">分享我的经历 ↗</a></div></section></section></div>';
  }
@@ -39,7 +39,7 @@
    const copy=e.url?[
      '<p class="library-kicker">公开经历选读 · Cairn 中文导读</p>',
      '<p class="reader-meta">'+e.type+' · '+e.author+' · '+e.publisher+(e.date?' · '+e.date:' · 原站未标明发表日期')+'</p>'
-   ]:['<p class="library-kicker">原创虚构故事</p>','<p class="reader-meta">'+identity+'</p>'];
+   ]:['<p class="library-kicker">'+label(e)+'</p>','<p class="reader-meta">'+identity+'</p>'];
    return '<div class="library"><div class="library-return"><a class="back" href="#/library">← 返回故事馆</a></div><article class="reader" data-reading-id="'+e.id+'"><header class="reader-title">'+copy[0]+'<h1 tabindex="-1">'+balancedTitle(e.title)+'</h1>'+(e.deck?'<p class="reader-deck">'+balancedTitle(e.deck)+'</p>':'')+copy[1]+'</header>'+
     '<div class="reader-body">'+e.paragraphs.map((p,i)=>(!e.url&&[0,2].includes(i)?'<h2>'+headings[e.id][i===0?0:1]+'</h2>':'')+bodyParagraph(p)).join('')+'</div>'+
     (e.observation?'<aside class="editor-note"><h2>Cairn 编辑观察</h2><p>'+C.esc(e.observation)+'</p></aside>':'')+
