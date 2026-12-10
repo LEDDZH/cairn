@@ -21,7 +21,7 @@
  * 那种情况下应用本身照常工作，只是没有离线缓存。
  * ==========================================================================*/
 
-var CACHE_NAME = 'cairn-v2.3.1';
+var CACHE_NAME = 'cairn-v2.3.1-site';
 
 /* 需要离线可用的资源。全部是本地文件，没有任何外部依赖。 */
 var PRECACHE = [
@@ -58,7 +58,7 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.map(function (k) {
-        if (k !== CACHE_NAME) return caches.delete(k);   /* 清掉旧版本缓存 */
+        if (k === 'cairn-v2.3.1') return caches.delete(k);   /* 清掉旧版本缓存 */
         return null;
       }));
     }).then(function () {
@@ -79,6 +79,10 @@ self.addEventListener('fetch', function (event) {
   /* 只处理同源请求。Cairn 会向 DeepSeek 发请求（可选的 AI 拆解），
    * 那种跨域请求绝不能走缓存 —— 否则用户会拿到过期的 AI 结果。 */
   if (url.origin !== self.location.origin) return;
+  // Keep the legacy landing page and mobile PWA in separate caches.
+  var scopePath = new URL(self.registration.scope).pathname;
+  var mobilePath = new URL('mobile/', self.registration.scope).pathname;
+  if (!url.pathname.startsWith(scopePath) || url.pathname === mobilePath.slice(0, -1) || url.pathname.startsWith(mobilePath)) return;
 
   /* 导航请求（打开应用本身）：网络优先，失败回退缓存 */
   if (req.mode === 'navigate') {
